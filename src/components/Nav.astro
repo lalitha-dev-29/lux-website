@@ -4,7 +4,6 @@ import Logo from './Logo.astro';
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/case-studies/', label: 'Case Studies' },
   { href: '/projects/', label: 'Projects' },
   { href: '/journal/', label: 'Journal' },
   { href: '/learning/', label: 'Learning' },
@@ -16,6 +15,8 @@ const links = [
 const currentPath = Astro.url.pathname;
 function isCurrent(href: string) {
   const target = withBase(href);
+  // Case studies now live under the Projects tab.
+  if (href === '/projects/' && currentPath.startsWith(withBase('/case-studies/'))) return true;
   return currentPath === target || (href !== '/' && currentPath.startsWith(target));
 }
 ---

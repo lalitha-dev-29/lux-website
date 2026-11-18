@@ -13,7 +13,7 @@ import {
 } from '../lib/buildTimeData';
 import { lectureSlugs } from '../lib/guestLectureTypes';
 
-const STATIC_PAGES = ['/', '/case-studies/', '/projects/', '/journal/', '/learning/', '/guest-lectures/', '/atlas/', '/connect/'];
+const STATIC_PAGES = ['/', '/projects/', '/journal/', '/learning/', '/guest-lectures/', '/atlas/', '/connect/'];
 
 const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

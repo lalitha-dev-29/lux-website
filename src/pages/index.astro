@@ -2,11 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import CaseStudyCard from '../components/CaseStudyCard.astro';
 import JournalCard from '../components/JournalCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { withBase } from '../lib/url';
-import { fetchAllPublishedCaseStudies, fetchAllPublishedJournalPosts } from '../lib/buildTimeData';
+import { fetchAllPublishedCaseStudies, fetchAllPublishedJournalPosts, fetchAllPublishedProjects } from '../lib/buildTimeData';
 
 const allCaseStudies = await fetchAllPublishedCaseStudies();
 const caseStudies = allCaseStudies.slice(0, 3);
+const allProjects = await fetchAllPublishedProjects();
+const projectPreview = allProjects.slice(0, 3);
 const journalPreview = (await fetchAllPublishedJournalPosts()).slice(0, 2);
 
 const focusAreas = [
@@ -43,7 +46,7 @@ const focusAreas = [
         <p class="sub">I'm especially interested in how luxury brands can stay relevant, keep evolving and still remain true to what made people fall in love with them in the first place.</p>
         <span class="tagline">Reinvent the new. Without changing the roots.</span>
         <div class="hero-actions">
-          <a href={withBase('/case-studies/')} class="btn-solid">Explore My Work</a>
+          <a href={withBase('/projects/')} class="btn-solid">Explore My Work</a>
           <a href={withBase('/connect/')} class="btn-line">Work With Me <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="contact-row">
@@ -56,6 +59,30 @@ const focusAreas = [
       </div>
     </div>
   </div>
+
+  <div class="divider"></div>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Projects</span>
+        <h2>What I've Been Working On</h2>
+        <p>Brand strategies, campaigns and consumer research from my university courses, built with classmates and taken from the first brief to the final pitch.</p>
+      </div>
+      {projectPreview.length > 0 ? (
+        <div class="grid-3">
+          {projectPreview.map((project, i) => (
+            <ProjectCard entry={project} revealClass={i % 3 === 1 ? 'reveal-delay-1' : i % 3 === 2 ? 'reveal-delay-2' : ''} />
+          ))}
+        </div>
+      ) : (
+        <p class="journal-status">The first projects are on their way — check back soon.</p>
+      )}
+      <div class="view-all reveal">
+        <a href={withBase('/projects/')} class="btn-line">View All Projects{allProjects.length > 0 ? ` (${allProjects.length})` : ''} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 
   <div class="divider"></div>
 
@@ -128,7 +155,7 @@ const focusAreas = [
       </div>
       <div class="split-body prose reveal reveal-delay-1">
         <p>This website is a collection of the things I'm working on, learning about and thinking through.</p>
-        <p>You'll find my marketing projects, luxury brand analyses, LinkedIn writing, research and the brands I'm currently studying.</p>
+        <p>You'll find my projects and case studies, luxury brand analyses, LinkedIn writing, research and the brands I'm currently studying.</p>
         <p>It will keep changing as I learn more and do more.</p>
       </div>
     </div>
@@ -148,7 +175,7 @@ const focusAreas = [
         ))}
       </div>
       <div class="view-all reveal">
-        <a href={withBase('/case-studies/')} class="btn-line">View All Case Studies <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={withBase('/projects/#case-studies')} class="btn-line">View All Case Studies <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

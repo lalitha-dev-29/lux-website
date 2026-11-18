@@ -1,0 +1,25 @@
+---
+import { withBase } from '../lib/url';
+import ContentCard from './ContentCard.astro';
+import type { Project } from '../lib/projectTypes';
+
+interface Props {
+  entry: Project;
+  revealClass?: string;
+}
+
+const { entry: p, revealClass = '' } = Astro.props;
+const meta = [p.course, p.period].filter(Boolean).join(' · ') || null;
+---
+
+<ContentCard
+  href={withBase(`/projects/${p.slug}/`)}
+  eyebrow={p.project_type}
+  meta={meta}
+  title={p.title}
+  excerpt={p.excerpt}
+  tags={p.tags.slice(0, 3)}
+  image={p.cover_image ?? p.gallery[0]?.url ?? null}
+  ctaLabel="Explore the project"
+  revealClass={revealClass}
+/>

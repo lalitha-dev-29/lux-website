@@ -62,7 +62,7 @@ const next = caseStudies[index + 1];
 
   <section class="tight detail-hero">
     <div class="container">
-      <a href={withBase('/case-studies/')} class="btn-line case-back reveal"><span class="arrow" aria-hidden="true">←</span> All Case Studies</a>
+      <a href={withBase('/projects/#case-studies')} class="btn-line case-back reveal"><span class="arrow" aria-hidden="true">←</span> All Projects &amp; Case Studies</a>
       <div class={`detail-hero-grid ${c.cover_image ? '' : 'detail-hero-solo'}`}>
         <div class="detail-hero-copy reveal">
           <div class="feature-card-meta">
@@ -138,12 +138,12 @@ const next = caseStudies[index + 1];
     </section>
   )}
 
-  <CoreConclusion text={c.conclusion} backHref="/case-studies/" backLabel="Back to All Case Studies" id="conclusion" />
+  <CoreConclusion text={c.conclusion} backHref="/projects/#case-studies" backLabel="Back to All Case Studies" id="conclusion" />
 
   <AuthorCard role="Research & Analysis" />
 
   <PrevNext
-    base="/case-studies/"
+    base="/projects/#case-studies"
     backLabel="All Case Studies"
     prev={prev ? { href: `/case-studies/${prev.slug}/`, title: prev.title, kicker: prev.category } : null}
     next={next ? { href: `/case-studies/${next.slug}/`, title: next.title, kicker: next.category } : null}

@@ -5,14 +5,13 @@ import { withBase } from '../lib/url';
 
 interface Props {
   /** Which section the visitor is on — left out of the list. */
-  current: 'case-studies' | 'projects' | 'guest-lectures' | 'journal' | 'learning';
+  current: 'projects' | 'guest-lectures' | 'journal' | 'learning';
 }
 
 const { current } = Astro.props;
 
 const sections = [
-  { key: 'case-studies', href: '/case-studies/', label: 'Case Studies', blurb: 'Brand audits and strategy deep dives on the houses I study.' },
-  { key: 'projects', href: '/projects/', label: 'Projects', blurb: 'University projects: strategies, campaigns and research taken from brief to pitch.' },
+  { key: 'projects', href: '/projects/', label: 'Projects', blurb: 'University projects and brand case studies, taken from brief to pitch.' },
   { key: 'guest-lectures', href: '/guest-lectures/', label: 'Guest Lectures', blurb: 'Notes and takeaways from the industry voices I have learned from.' },
   { key: 'journal', href: '/journal/', label: 'Journal', blurb: 'Shorter thinking on luxury, culture and consumer behaviour.' },
   { key: 'learning', href: '/learning/', label: 'Learning', blurb: 'Education, certifications and what I am studying right now.' },

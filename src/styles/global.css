@@ -1015,7 +1015,7 @@ body.atlas-fullscreen-open{overflow:hidden;}
   transition:color var(--dur) var(--ease);
 }
 .atlas-panel-close:hover{color:var(--gold-ink);}
-.atlas-panel h3{font-size:var(--display-3); margin-bottom:var(--sp-2);}
+.atlas-panel h2{font-size:var(--display-3); margin-bottom:var(--sp-2);}
 .atlas-panel .country-tag{
   display:block; margin-bottom:var(--sp-5);
   font-size:var(--fs-2xs); letter-spacing:.15em; text-transform:uppercase;
@@ -2005,7 +2005,7 @@ body.lightbox-open{overflow:hidden;}
 /* "Currently building" smaller cards */
 .building{margin-top:var(--sp-9);}
 .building-head{display:flex; align-items:flex-end; justify-content:space-between; gap:var(--sp-4); flex-wrap:wrap; margin-bottom:var(--sp-5);}
-.building-head h2{font-size:var(--display-3);}
+.building-head h2,.building-head h3{font-size:var(--display-3);}
 .building-status{
   display:inline-flex; align-items:center; gap:var(--sp-2);
   font-size:var(--fs-2xs); letter-spacing:var(--tracking-label); text-transform:uppercase; color:var(--stone);
@@ -2029,7 +2029,7 @@ body.lightbox-open{overflow:hidden;}
   border:1px solid var(--line-strong); color:var(--gold-ink); background:var(--ivory-2);
 }
 .building-icon svg{width:20px; height:20px;}
-.building-card h3{font-size:var(--display-4); line-height:1.25; margin-top:var(--sp-2);}
+.building-card h3,.building-card h4{font-size:var(--display-4); line-height:1.25; margin-top:var(--sp-2);}
 .building-card p{color:var(--stone); font-size:var(--fs-base); line-height:1.7;}
 .building-meta{margin-top:auto; padding-top:var(--sp-2); font-size:var(--fs-2xs); letter-spacing:.13em; text-transform:uppercase; color:var(--stone);}
 
@@ -2171,3 +2171,18 @@ body.lightbox-open{overflow:hidden;}
 @media (min-width: 720px){
   .milestone{grid-template-columns:110px 1fr; align-items:baseline; gap:var(--sp-4);}
 }
+
+/* ---- Projects & Case Studies: in-page section tabs --------------------- */
+.section-tabs{display:flex; flex-wrap:wrap; gap:var(--sp-3); margin-top:var(--sp-6);}
+.section-tabs a{
+  display:inline-flex; align-items:center; gap:var(--sp-2);
+  padding:10px 18px; border:1px solid var(--line); border-radius:999px;
+  font-size:var(--fs-sm); letter-spacing:.06em; color:var(--charcoal);
+  transition:border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease);
+}
+.section-tabs a:hover{border-color:var(--gold-ink); color:var(--gold-ink); background:var(--ivory-2);}
+.section-tabs a:focus-visible{outline:var(--focus-ring); outline-offset:var(--focus-offset);}
+.section-tab-count{font-size:var(--fs-2xs); color:var(--gold-ink); font-weight:600;}
+#university-projects, #case-studies{scroll-margin-top:calc(var(--nav-h, 72px) + var(--sp-4));}
+#case-studies .method-steps{margin:var(--sp-6) 0 var(--sp-7);}
+#case-studies .method-note{margin-top:var(--sp-7);}
