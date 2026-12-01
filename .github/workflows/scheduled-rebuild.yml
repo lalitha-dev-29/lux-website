@@ -62,5 +62,17 @@ jobs:
           # shipping a site with no Journal/Case Study pages.
           PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
           PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+      # GitHub sometimes can't see the artifact it has only just received
+      # ("No artifacts named github-pages were found"), which fails the
+      # deploy. Waiting briefly and deploying again fixes it. The retry stays
+      # in this job so it reuses the one upload: re-running the whole job
+      # would upload a second artifact and fail with "Multiple artifacts".
       - uses: actions/deploy-pages@v4
         id: deployment
+        continue-on-error: true
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - uses: actions/deploy-pages@v4
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
